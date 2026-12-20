@@ -156,3 +156,132 @@
     color: var(--color-foreground);
   }
 }
+
+/* Power Jeans boutique palette (from the original storefront design) */
+@theme {
+  --color-ivory: oklch(0.980 0.006 84.6);
+  --color-alabaster: oklch(0.953 0.010 81.8);
+  --color-stone-50: oklch(0.980 0.006 84.6);
+  --color-stone-100: oklch(0.948 0.012 79.8);
+  --color-stone-200: oklch(0.900 0.020 80.1);
+  --color-stone-300: oklch(0.827 0.026 81.1);
+  --color-stone-400: oklch(0.699 0.025 82.1);
+  --color-stone-500: oklch(0.568 0.023 84.6);
+  --color-stone-600: oklch(0.469 0.017 84.6);
+  --color-stone-700: oklch(0.366 0.013 81.7);
+  --color-stone-800: oklch(0.265 0.008 84.6);
+  --color-stone-900: oklch(0.196 0.004 84.6);
+  --color-obsidian: oklch(0.159 0.000 0);
+  --color-charcoal: oklch(0.201 0.004 84.6);
+  --color-gold-50: oklch(0.977 0.013 86.8);
+  --color-gold-100: oklch(0.941 0.032 89.1);
+  --color-gold-200: oklch(0.869 0.067 88.0);
+  --color-gold-300: oklch(0.783 0.092 84.5);
+  --color-gold-400: oklch(0.737 0.101 82.7);
+  --color-gold-500: oklch(0.681 0.101 81.6);
+  --color-gold-600: oklch(0.588 0.093 79.6);
+  --color-gold-700: oklch(0.495 0.079 78.8);
+  --color-oxblood: oklch(0.368 0.112 15.3);
+  --color-olive: oklch(0.403 0.039 140.9);
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --shadow-editorial: 0 24px 60px -20px oklch(0.16 0 0 / 0.14);
+  --shadow-soft: 0 10px 30px -12px oklch(0.16 0 0 / 0.08);
+  --shadow-gold: 0 12px 32px -12px oklch(0.685 0.096 80 / 0.35);
+  --animate-fadeUp: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pulseDot: pulseDot 1.8s ease-in-out infinite;
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.25); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-stone-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-stone-300);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-500);
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility gold-hairline {
+  background: linear-gradient(90deg, transparent, oklch(0.685 0.096 80 / 0.55), transparent);
+}
+
+/* Subtle boiserie frame inspired by the POWER #3 Jijel interior walls */
+@utility boiserie-panel {
+  box-shadow:
+    inset 0 0 0 1px oklch(0.685 0.096 80 / 0.16),
+    inset 0 0 0 8px oklch(0.98 0.005 85 / 0.9),
+    inset 0 0 0 9px oklch(0.685 0.096 80 / 0.1);
+}
+
+.page-enter {
+  animation: pageFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

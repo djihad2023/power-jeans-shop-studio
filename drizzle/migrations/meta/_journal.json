@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797807579951,
+      "tag": "0000_power_jeans_initial_schema",
+      "breakpoints": true
+    }
+  ]
+}

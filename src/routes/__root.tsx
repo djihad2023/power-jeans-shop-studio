@@ -6,12 +6,22 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ToastProvider } from "@/context/ToastContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { StoreProvider } from "@/context/StoreContext";
+import { CartProvider } from "@/context/CartContext";
+import StorefrontLayout from "@/storefront/layout/StorefrontLayout";
+
+const SITE_TITLE = "Power Jeans — Vente de vêtements pour homme | Jijel, Algeria";
+const SITE_DESCRIPTION =
+  "Official online boutique of Power Jeans (@power__jeans) in Jijel, Algeria. Contemporary menswear, outerwear, denim, knitwear, footwear, and accessories. Delivery across Jijel and 69 wilayas.";
 
 function NotFoundComponent() {
   return (
@@ -75,27 +85,29 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { property: "og:site_name", content: "Power Jeans" },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -110,7 +122,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="bg-ivory text-obsidian antialiased">
         {children}
         <Scripts />
       </body>
@@ -123,8 +135,29 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ToastProvider>
+        <AuthProvider>
+          <StoreProvider>
+            <CartProvider>
+              <AppFrame />
+            </CartProvider>
+          </StoreProvider>
+        </AuthProvider>
+      </ToastProvider>
     </QueryClientProvider>
+  );
+}
+
+// The customer storefront keeps its header, footer and cart around every page;
+// the staff dashboard under /admin brings its own layout.
+function AppFrame() {
+  const isAdmin = useRouterState({
+    select: (state) => state.location.pathname === "/admin" || state.location.pathname.startsWith("/admin/"),
+  });
+  if (isAdmin) return <Outlet />;
+  return (
+    <StorefrontLayout>
+      <Outlet />
+    </StorefrontLayout>
   );
 }
