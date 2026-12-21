@@ -8,6 +8,13 @@
       "when": 1797807579951,
       "tag": "0000_power_jeans_initial_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797847438369,
+      "tag": "0001_limit_public_settings_read",
+      "breakpoints": true
     }
   ]
 }
