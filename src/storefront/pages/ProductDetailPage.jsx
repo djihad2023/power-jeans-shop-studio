@@ -332,7 +332,7 @@ export default function ProductDetailPage() {
                   type="button"
                   disabled={isOutOfStock}
                   onClick={() => handleAddToCart(false)}
-                  className="flex h-12 flex-1 items-center justify-center gap-2.5 bg-obsidian px-6 text-xs font-bold tracking-[0.16em] text-ivory uppercase transition hover:bg-gold-600 disabled:cursor-not-allowed disabled:bg-stone-400"
+                  className="flex h-12 min-h-12 flex-1 items-center justify-center gap-2.5 bg-obsidian px-6 text-xs font-bold tracking-[0.16em] text-ivory uppercase transition hover:bg-gold-600 disabled:cursor-not-allowed disabled:bg-stone-400"
                 >
                   <ShoppingBag className="h-4 w-4 text-gold-300" />
                   {isOutOfStock ? 'Out of Stock' : 'Add to Bag'}
