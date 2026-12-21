@@ -1,22 +1,131 @@
 {
   "source": "code-archive (power-jeans.zip): React 18 + Vite + react-router SPA, Express + MongoDB (mongoose) API, JWT admin auth, multer disk uploads",
   "capabilities": [
-    {"capability": "code: storefront (home, shop, product, cart, checkout, order confirmation/tracking, about, contact)", "source": "frontend/src/storefront", "outcome": "migrate", "status": "pending", "next_action": "port to TanStack Start routes"},
-    {"capability": "code: admin dashboard (overview, orders, products, categories, messages, settings)", "source": "frontend/src/admin", "outcome": "migrate", "status": "pending", "next_action": "port to TanStack Start routes"},
-    {"capability": "schema: categories, products, orders, settings, contact messages, admins", "source": "backend/src/models (MongoDB)", "outcome": "migrate", "status": "pending", "next_action": "recreate in Lovable Cloud keeping 24-hex ids"},
-    {"capability": "records: live MongoDB data (products, categories, orders, settings, messages)", "source": "MongoDB (not in archive)", "outcome": "migrate", "status": "pending", "next_action": "user exports collections as JSON/CSV; starter catalogue from seed.js loaded meanwhile"},
-    {"capability": "auth identities: admin accounts", "source": "MongoDB admins collection (not in archive)", "outcome": "migrate", "status": "pending", "next_action": "user provides admin emails/export; each admin verifies email and sets a new password on first visit"},
-    {"capability": "authorization: admin-only API routes (owner/admin/manager)", "source": "backend/src/middleware/auth.js", "outcome": "migrate", "status": "pending", "next_action": "roles table + row-level rules"},
-    {"capability": "business rules: server-side pricing, stock check/decrement, delivery fee, order ref, restock on cancel", "source": "backend/src/controllers/orderController.js", "outcome": "migrate", "status": "pending", "next_action": "database functions"},
-    {"capability": "uploaded file bytes: seed images", "source": "backend/uploads/seed, frontend/public/images", "outcome": "migrate", "status": "pending", "next_action": "host as app assets"},
-    {"capability": "uploaded file bytes: admin-uploaded product/banner images", "source": "backend/uploads/products (not in archive)", "outcome": "migrate", "status": "pending", "next_action": "user provides the uploads/products folder"},
-    {"capability": "storage: image uploads from admin (multer, 6MB, jpg/png/webp/avif)", "source": "backend/src/middleware/upload.js", "outcome": "migrate", "status": "pending", "next_action": "Lovable Cloud storage bucket"},
-    {"capability": "external providers (payments, email, analytics, AI)", "source": "none found in code", "outcome": "none", "status": "verified", "next_action": "none"},
-    {"capability": "public endpoints: /api/* REST consumed only by the bundled frontend", "source": "backend/src/routes", "outcome": "replace with direct Lovable Cloud access", "status": "pending", "next_action": "confirm no outside callers use the old /api URLs"},
-    {"capability": "callbacks / webhooks / schedules", "source": "none found in code", "outcome": "none", "status": "verified", "next_action": "none"},
-    {"capability": "rate limiting on login, orders, contact", "source": "express-rate-limit", "outcome": "not carried over (not supported in app code on this platform)", "status": "accepted-gap", "next_action": "tell user"},
-    {"capability": "secrets: MONGODB_URI, JWT_SECRET, ADMIN_*", "source": "backend/.env.example", "outcome": "not needed after migration", "status": "verified", "next_action": "none"},
-    {"capability": "cutover: domain / old server shutdown", "source": "n/a", "outcome": "user action", "status": "pending", "next_action": "publish, then point domain"},
-    {"capability": "verification", "source": "n/a", "outcome": "n/a", "status": "pending", "next_action": "browser checks of storefront order flow and admin"}
+    {
+      "capability": "code: storefront (home, shop, product, cart, checkout, order confirmation/tracking, about, contact)",
+      "source": "frontend/src/storefront",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "code: admin dashboard (overview, orders, products, categories, messages, settings)",
+      "source": "frontend/src/admin",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schema: categories, products, orders, settings, contact messages, admins",
+      "source": "backend/src/models (MongoDB)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "records: live MongoDB data (products, categories, orders, settings, messages)",
+      "source": "MongoDB (not in archive)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "user exports collections as JSON/CSV; starter catalogue from seed.js loaded meanwhile"
+    },
+    {
+      "capability": "auth identities: admin accounts",
+      "source": "MongoDB admins collection (not in archive)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "invite list + verified-email claim built; add each admin email to admin_invites, then that person verifies email and sets a password at /admin/login"
+    },
+    {
+      "capability": "authorization: admin-only API routes (owner/admin/manager)",
+      "source": "backend/src/middleware/auth.js",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "business rules: server-side pricing, stock check/decrement, delivery fee, order ref, restock on cancel",
+      "source": "backend/src/controllers/orderController.js",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "uploaded file bytes: seed images",
+      "source": "backend/uploads/seed, frontend/public/images",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "uploaded file bytes: admin-uploaded product/banner images",
+      "source": "backend/uploads/products (not in archive)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "user provides the uploads/products folder"
+    },
+    {
+      "capability": "storage: image uploads from admin (multer, 6MB, jpg/png/webp/avif)",
+      "source": "backend/src/middleware/upload.js",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "external providers (payments, email, analytics, AI)",
+      "source": "none found in code",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "public endpoints: /api/* REST consumed only by the bundled frontend",
+      "source": "backend/src/routes",
+      "outcome": "replace with direct Lovable Cloud access",
+      "status": "pending",
+      "next_action": "confirm no outside callers use the old /api URLs"
+    },
+    {
+      "capability": "callbacks / webhooks / schedules",
+      "source": "none found in code",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "rate limiting on login, orders, contact",
+      "source": "express-rate-limit",
+      "outcome": "not carried over (not supported in app code on this platform)",
+      "status": "accepted-gap",
+      "next_action": "tell user"
+    },
+    {
+      "capability": "secrets: MONGODB_URI, JWT_SECRET, ADMIN_*",
+      "source": "backend/.env.example",
+      "outcome": "not needed after migration",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "cutover: domain / old server shutdown",
+      "source": "n/a",
+      "outcome": "user action",
+      "status": "pending",
+      "next_action": "publish, then point domain"
+    },
+    {
+      "capability": "verification",
+      "source": "n/a",
+      "outcome": "n/a",
+      "status": "partial",
+      "next_action": "storefront order flow, tracking, contact form + owner email, admin dashboard, upload and restock on cancel checked in browser; real staff first-login email verification still to be checked once an admin email is provided"
+    },
+    {
+      "capability": "owner notification for contact form",
+      "source": "new (not in source)",
+      "outcome": "added",
+      "status": "verified",
+      "next_action": "none"
+    }
   ]
 }
